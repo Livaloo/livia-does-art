@@ -1,0 +1,209 @@
+
+/* General website styling */
+body {
+    background-color: #FAF6EF;
+    color: #382D32;
+    font-family: Georgia, "Times New Roman", serif;
+    margin: 0;
+    padding-bottom: 90px;
+    line-height: 1.7;
+}
+
+/* Navigation */
+.navigation {
+    background-color: #FAF6EF;
+    text-align: center;
+    padding: 22px;
+    border-bottom: 1px solid #DCC2C5;
+    position: static;
+}
+
+.navigation a {
+    color: #795563;
+    text-decoration: none;
+    margin: 0 18px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+/* Headings */
+h1 {
+    font-size: 64px;
+    font-weight: normal;
+    font-style: italic;
+    color: #795563;
+    margin: 10px 0;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: normal;
+    color: #795563;
+}
+
+h3 {
+    font-size: 23px;
+    color: #795563;
+}
+
+h4 {
+    font-size: 17px;
+    font-style: italic;
+}
+
+/* Homepage introduction */
+.hero {
+    text-align: center;
+    background-color: #DCC2C5;
+    padding: 65px 20px;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+/* Main content sections */
+.section {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Reusable artwork cards */
+.art-card {
+    position: relative;
+    background-color: #FFFFFF;
+    border: 1px solid #DCC2C5;
+    padding: 35px;
+    margin: 25px 0;
+}
+
+/* Centered images */
+.art-image {
+    width: 70%;
+    max-width: 500px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Artwork label */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #795563;
+    color: white;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+/* General links */
+a {
+    color: #795563;
+}
+
+/* Unique collection section */
+#collection {
+    border-bottom: 1px solid #DCC2C5;
+}
+
+/* Lists */
+ul, ol {
+    text-align: left;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+/* Fixed footer */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #795563;
+    color: #FAF6EF;
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 42px;
+    }
+
+    .navigation a {
+        margin: 0 10px;
+    }
+
+    .art-image {
+        width: 100%;
+    }
+}
+
+/* Overlapping rules: the later color takes priority */
+h2 {
+    color: #A47789;
+}
+
+/* Relative positioning: move the subtitle slightly */
+.subtitle {
+    position: relative;
+    top: -5px;
+    left: 3px;
+}
+
+/* ID selector takes priority over the element selector */
+#collection h2 {
+    color: #795563;
+}
+
+/* Style artwork descriptions */
+.art-card p {
+    font-style: italic;
+    font-size: 16px;
+}
+
+/* Professional resume styling */
+
+.resume-section {
+    text-align: left;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 35px;
+}
+
+.resume-section h2 {
+    color: #795563;
+    border-bottom: 1px solid #DCC2C5;
+    padding-bottom: 10px;
+}
+
+.resume-section h3 {
+    margin-top: 30px;
+    margin-bottom: 5px;
+}
+
+.resume-section ul {
+    max-width: none;
+    margin-left: 0;
+    line-height: 1.8;
+}
+
+.resume-section p {
+    color: #795563;
+    font-size: 14px;
+}

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Creativity</title>
+    <link rel="stylesheet" href="../styles/scratch.css">
+</head>
+
+<body id="top">
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <a href="../index.html">Professional Portfolio</a>
+        <a href="resume.html">Resume</a>
+        <a href="app.html">Color Palette Generator</a>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>The Art of Creativity</h1>
+        <p>Finding beauty in the process of making things.</p>
+        <a href="#inspiration">Jump to Inspiration</a>
+    </div>
+
+    <!-- Nested lists -->
+    <div class="content">
+        <h2>My Creative Process</h2>
+
+        <ol>
+            <li>Gather inspiration
+                <ul>
+                    <li>Nature</li>
+                    <li>Vintage illustrations</li>
+                    <li>Color palettes</li>
+                </ul>
+            </li>
+
+            <li>Prepare materials
+                <ul>
+                    <li>Sketchbook</li>
+                    <li>Paint and brushes</li>
+                    <li>Pencils</li>
+                </ul>
+            </li>
+
+            <li>Experiment with ideas</li>
+            <li>Refine the artwork</li>
+            <li>Share the finished piece</li>
+        </ol>
+    </div>
+
+    <!-- Artwork image -->
+    <div class="content" id="inspiration">
+        <h2>Artistic Inspiration</h2>
+        <img src="../images/art1.png"
+             alt="Artwork from my personal collection"
+             class="artwork">
+        <p>Creativity is an opportunity to see ordinary things differently.</p>
+    </div>
+
+<!-- YouTube section -->
+<div class="content">
+    <h2>Learn Something New</h2>
+
+    <iframe
+        class="art-video"
+        src="https://www.youtube.com/embed/XrsGG1Jyjew"
+        title="YouTube art video"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+   
+<!-- Tableau section -->
+<div class="content">
+    <h2>Exploring Data Through Art</h2>
+    <p>Explore art history through an interactive visualization
+        of chapters, pages, and illustrations.</p>
+
+    <div class="tableauPlaceholder" id="viz1797473483278"
+         style="position: relative">
+
+        <noscript>
+            <a href="https://public.tableau.com/views/ArtHistory/Sheet1">
+                <img alt="Art History by Chapter, Page, and Illustration Length"
+                     src="https://public.tableau.com/static/images/Ar/ArtHistory/Sheet1/1_rss.png"
+                     style="border: none">
+            </a>
+        </noscript>
+
+        <object class="tableauViz" style="display:none;">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+            <param name="embed_code_version" value="3">
+            <param name="site_root" value="">
+            <param name="name" value="ArtHistory/Sheet1">
+            <param name="tabs" value="no">
+            <param name="toolbar" value="yes">
+            <param name="animate_transition" value="yes">
+            <param name="display_static_image" value="yes">
+            <param name="display_spinner" value="yes">
+            <param name="display_overlay" value="yes">
+            <param name="display_count" value="yes">
+            <param name="language" value="en-US">
+        </object>
+    </div>
+
+    <script>
+        var divElement = document.getElementById('viz1797473483278');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+
+        vizElement.style.width = '100%';
+        vizElement.style.height = '650px';
+
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+
+</div>
+
+
+    <!-- Web app section -->
+    <div class="content">
+        <h2>Find Your Creative Colors</h2>
+        <p>Experiment with color combinations using my interactive web app.</p>
+        <a href="app.html" class="button">Try the Palette Generator</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <a href="#top">Back to Top</a>
+        <p>Created by Alivia Marchello</p>
+    </div>
+
+</body>
+</html>

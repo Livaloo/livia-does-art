@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Color Studio | Livia Does Art</title>
+
+    <style>
+        body {
+            background-color: #FAF6EF;
+            color: #382D32;
+            font-family: Georgia, serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        .navigation {
+            background-color: #795563;
+            padding: 20px;
+        }
+
+        .navigation a {
+            color: white;
+            margin: 12px;
+            text-decoration: none;
+        }
+
+        .studio {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #795563;
+            font-size: 48px;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        select, button {
+            font-family: Georgia, serif;
+            font-size: 16px;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #DCC2C5;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #795563;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #A47789;
+        }
+
+        #palette {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .color-card {
+            flex: 1 1 130px;
+            max-width: 180px;
+            background-color: white;
+            border: 1px solid #DCC2C5;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .swatch {
+            height: 190px;
+            border-radius: 4px;
+        }
+
+        .hex {
+            cursor: pointer;
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        .lock-button {
+            font-size: 12px;
+            padding: 8px;
+        }
+
+        #message {
+            min-height: 25px;
+            color: #795563;
+        }
+
+        .footer {
+            padding: 25px;
+            background-color: #DCC2C5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navigation">
+        <a href="../index.html">Home</a>
+        <a href="scratch.html">The Art of Creativity</a>
+    </div>
+
+    <div class="studio">
+        <p class="subtitle">LIVIA DOES ART</p>
+        <h1>The Color Studio</h1>
+        <p>Find a little color inspiration for your next masterpiece.</p>
+
+        <label for="theme">Choose your aesthetic:</label>
+
+        <select id="theme">
+            <option value="romantic">Romantic Editorial</option>
+            <option value="botanical">Botanical Garden</option>
+            <option value="coastal">Coastal Escape</option>
+            <option value="vintage">Vintage Atelier</option>
+        </select>
+
+        <div id="palette"></div>
+
+        <button onclick="generatePalette()">
+            Generate New Palette
+        </button>
+
+        <button onclick="copyPalette()">
+            Copy Entire Palette
+        </button>
+
+        <button onclick="unlockAll()">
+            Unlock All Colors
+        </button>
+
+        <p id="message" aria-live="polite"></p>
+
+        <p>
+            Click a color code to copy it.
+            Lock your favorite colors to keep them
+            when generating a new palette.
+        </p>
+    </div>
+
+    <div class="footer">
+        Created by Alivia Marchello
+    </div>
+
+    <script>
+        // Color collections for each aesthetic
+        const themes = {
+            romantic: [
+                "#DCC2C5", "#A47789", "#795563",
+                "#F3E4D7", "#E8B4BC", "#B88C9E",
+                "#C9A9A6", "#A3AA96", "#EED9D0",
+                "#664653"
+            ],
+
+            botanical: [
+                "#A3AA96", "#697D5B", "#D9DFC5",
+                "#B8C4A2", "#3F5947", "#E9E3D0",
+                "#889B78", "#C4B49B", "#D3C8A7",
+                "#52634C"
+            ],
+
+            coastal: [
+                "#A9C5D1", "#7395AE", "#E7DFD1",
+                "#F5EEE3", "#456B85", "#B8D8D8",
+                "#D4C0A1", "#829DA8", "#E1EDF0",
+                "#567D91"
+            ],
+
+            vintage: [
+                "#B48B70", "#D9C4A5", "#8B6655",
+                "#C89B92", "#EFE1CA", "#807B61",
+                "#B9A58D", "#D4B483", "#946B65",
+                "#655348"
+            ]
+        };
+
+        let colors = [
+            "#DCC2C5", "#A47789", "#795563",
+            "#F3E4D7", "#A3AA96"
+        ];
+
+        let locked = [false, false, false, false, false];
+
+        // Display the current palette
+        function renderPalette() {
+            const palette = document.getElementById("palette");
+            palette.innerHTML = "";
+
+            colors.forEach((color, index) => {
+                const card = document.createElement("div");
+                card.className = "color-card";
+
+                card.innerHTML = `
+                    <div class="swatch"
+                         style="background-color: ${color}">
+                    </div>
+
+                    <p class="hex">
+                        ${color}
+                    </p>
+
+                    <button class="lock-button"
+                            onclick="copyColor(${index})">
+                        Copy
+                    </button>
+
+                    <button class="lock-button"
+                            onclick="toggleLock(${index})">
+                        ${locked[index] ? "Unlock" : "Lock"}
+                    </button>
+                `;
+
+                card.querySelector(".hex").onclick =
+                    () => copyColor(index);
+
+                palette.appendChild(card);
+            });
+        }
+
+        // Generate colors while preserving locked colors
+        function generatePalette() {
+            const theme = document.getElementById("theme").value;
+            const available = themes[theme];
+            const used = new Set(
+                colors.filter((color, index) => locked[index])
+            );
+
+            for (let i = 0; i < colors.length; i++) {
+                if (!locked[i]) {
+                    const choices = available.filter(
+                        color => !used.has(color)
+                    );
+
+                    colors[i] = choices[
+                        Math.floor(Math.random() * choices.length)
+                    ];
+
+                    used.add(colors[i]);
+                }
+            }
+
+            renderPalette();
+            showMessage("Your new palette is ready!");
+        }
+
+        // Lock or unlock an individual color
+        function toggleLock(index) {
+            locked[index] = !locked[index];
+            renderPalette();
+        }
+
+        // Unlock every color
+        function unlockAll() {
+            locked.fill(false);
+            renderPalette();
+            showMessage("All colors unlocked.");
+        }
+
+        // Copy text with a fallback for local files
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showMessage("Copied: " + text);
+            } catch (error) {
+                window.prompt("Copy your color codes:", text);
+            }
+        }
+
+        function copyColor(index) {
+            copyText(colors[index]);
+        }
+
+        function copyPalette() {
+            copyText(colors.join(", "));
+        }
+
+        function showMessage(text) {
+            document.getElementById("message").textContent = text;
+        }
+
+        // Generate a new palette when the aesthetic changes
+        document.getElementById("theme").addEventListener(
+            "change", generatePalette
+        );
+
+        renderPalette();
+    </script>
+
+</body>
+</html>
